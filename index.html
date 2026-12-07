@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCart — Farm-Fresh Groceries Delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>Free same-day delivery on orders over <strong>$35</strong> · Use code <code>FRESH15</code> for 15% off your first basket</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="FreshCart Home">
+        <span class="brand-mark" aria-hidden="true">🥬</span>
+        <span class="brand-text">Fresh<strong>Cart</strong></span>
+      </a>
+
+      <div class="delivery-pill" title="Select delivery window">
+        <span class="delivery-dot" aria-hidden="true"></span>
+        <label for="deliverySlotSelect" class="sr-only">Delivery time slot</label>
+        <select id="deliverySlotSelect" class="delivery-select">
+          <option value="Today, 4:00 – 6:00 PM">Deliver: Today, 4–6 PM</option>
+          <option value="Today, 6:00 – 8:00 PM">Deliver: Today, 6–8 PM</option>
+          <option value="Tomorrow, 8:00 – 10:00 AM">Deliver: Tomorrow, 8–10 AM</option>
+        </select>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search organic apples, sourdough, oat milk..."
+          aria-label="Search groceries"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">&times;</button>
+      </div>
+
+      <button type="button" id="openCartBtn" class="cart-trigger" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="cart-label">Cart</span>
+        <span id="cartCountBadge" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Harvested this morning · Local farms</span>
+          <h1>Fresh groceries, thoughtfully picked for your kitchen.</h1>
+          <p>
+            Crisp seasonal produce, artisan sourdough, pasture-raised dairy, and everyday pantry essentials delivered straight to your doorstep in insulated totes.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Shop Fresh Picks</a>
+            <button type="button" id="filterDealsBtn" class="btn btn-secondary">View Weekly Deals</button>
+          </div>
+          <div class="hero-trust">
+            <div><strong>45 min</strong><span>Express local drop</span></div>
+            <div><strong>100%</strong><span>Freshness guarantee</span></div>
+            <div><strong>40+</strong><span>Regional growers</span></div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-card card-produce">
+            <span class="showcase-emoji">🥑</span>
+            <div>
+              <strong>Hass Avocados</strong>
+              <small>4 pack · Ripe &amp; ready</small>
+            </div>
+            <span class="showcase-price">$4.99</span>
+          </div>
+          <div class="showcase-card card-bakery">
+            <span class="showcase-emoji">🥖</span>
+            <div>
+              <strong>Country Sourdough</strong>
+              <small>Baked at 5:30 AM</small>
+            </div>
+            <span class="showcase-price">$5.50</span>
+          </div>
+          <div class="showcase-card card-berries">
+            <span class="showcase-emoji">🍓</span>
+            <div>
+              <strong>Organic Strawberries</strong>
+              <small>1 lb punnet · Sweet</small>
+            </div>
+            <span class="showcase-price">$4.49</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Catalog Controls & Grid -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div id="categoryPills" class="category-pills" role="tablist" aria-label="Grocery categories">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="toolbar-right">
+            <span id="resultsCount" class="results-count">Showing all items</span>
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-emoji" aria-hidden="true">🧺</div>
+          <h3>No groceries match your filter</h3>
+          <p>Try clearing your search or switching back to all categories.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-primary">Show All Groceries</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">🥬</span>
+          <span class="brand-text">Fresh<strong>Cart</strong></span>
+        </div>
+        <p class="footer-note">Neighborhood online grocery market with cold-chain doorstep delivery.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Promo codes: <code>FRESH15</code> (15% off) · <code>FREESHIP</code> (Free delivery)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Basket <span id="drawerItemCount" class="drawer-count">(0)</span></h2>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="free-shipping-bar">
+      <p id="shippingProgressText">Add <strong>$35.00</strong> more for free delivery</p>
+      <div class="progress-track">
+        <div id="shippingProgressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cartItemsContainer" class="cart-items">
+      <!-- Populated by app.js -->
+    </div>
+
+    <div id="cartFooter" class="drawer-footer">
+      <form id="promoForm" class="promo-form">
+        <label for="promoInput" class="sr-only">Promo code</label>
+        <input type="text" id="promoInput" placeholder="Promo code (e.g. FRESH15)" autocomplete="off" />
+        <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+      </form>
+      <p id="promoFeedback" class="promo-feedback hidden"></p>
+
+      <div class="summary-rows">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotalValue">$0.00</span></div>
+        <div id="discountRow" class="summary-row discount hidden"><span>Discount</span><span id="discountValue">-$0.00</span></div>
+        <div class="summary-row"><span>Delivery</span><span id="deliveryFeeValue">$4.99</span></div>
+        <div class="summary-row total"><span>Total</span><span id="totalValue">$0.00</span></div>
+      </div>
+
+      <button type="button" id="checkoutBtn" class="btn btn-primary btn-block">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div id="productModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" id="closeProductModal" class="icon-btn modal-close" aria-label="Close details">&times;</button>
+      <div id="productModalBody" class="product-modal-body">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" id="closeCheckoutModal" class="icon-btn modal-close" aria-label="Close checkout">&times;</button>
+      <div id="checkoutFormView">
+        <h2 id="checkoutTitle">Complete Your Order</h2>
+        <p class="checkout-subtitle">Scheduled window: <strong id="checkoutSlotLabel">Today, 4:00 – 6:00 PM</strong></p>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-row">
+            <label for="customerName">Full Name</label>
+            <input type="text" id="customerName" required placeholder="Alex Morgan" />
+          </div>
+          <div class="form-row">
+            <label for="customerAddress">Delivery Address</label>
+            <input type="text" id="customerAddress" required placeholder="742 Evergreen Terrace, Apt 4B" />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="customerPhone">Phone</label>
+              <input type="tel" id="customerPhone" required placeholder="(555) 234-5678" />
+            </div>
+            <div class="form-row">
+              <label for="paymentMethod">Payment</label>
+              <select id="paymentMethod">
+                <option value="card">Card ending in 4242</option>
+                <option value="apple">Apple Pay</option>
+                <option value="cash">Cash on Delivery</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="deliveryNotes">Drop-off Instructions (optional)</label>
+            <input type="text" id="deliveryNotes" placeholder="Leave at front porch, ring bell" />
+          </div>
+
+          <div class="checkout-total-bar">
+            <span>Order Total</span>
+            <strong id="checkoutTotalAmount">$0.00</strong>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Place Grocery Order</button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessView" class="checkout-success hidden">
+        <div class="success-icon" aria-hidden="true">✅</div>
+        <h2>Order Confirmed!</h2>
+        <p>Order <strong id="confirmedOrderId">#FC-0000</strong> is being packed by your local market team.</p>
+        <p class="success-window">Arriving <strong id="confirmedSlot">Today, 4:00 – 6:00 PM</strong></p>
+        <button type="button" id="continueShoppingBtn" class="btn btn-primary">Back to Market</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
